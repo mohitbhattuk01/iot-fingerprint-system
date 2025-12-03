@@ -1,0 +1,246 @@
+/* -----------------------------------
+   GLOBAL SETTINGS
+----------------------------------- */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+/* ==== 🔥 Background Image Added Here ==== */
+
+body {
+    background-image: url("college.jpg");
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* ======================================= */
+
+
+/* -----------------------------------
+   LOGIN / REGISTRATION FORM
+----------------------------------- */
+
+.container {
+    width: 100%;
+    max-width: 500px;
+    margin: auto;
+    background: rgba(255, 255, 255, 0.25);          /* Transparent */
+    backdrop-filter: blur(10px);                    /* Glass Effect */
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+}
+
+.login-box {
+    animation: slideIn 0.5s ease-out;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.login-box h3 {
+    color: #ffffff;
+    font-size: 26px;
+    margin-bottom: 25px;
+    text-align: center;
+    font-weight: 600;
+}
+
+/* Input Fields */
+
+.login-box select,
+.login-box input {
+    width: 100%;
+    padding: 12px 15px;
+    font-size: 14px;
+    border: 2px solid rgba(255, 255, 255, 0.4);
+    border-radius: 10px;
+    outline: none;
+    transition: all 0.3s ease;
+    background: rgba(255, 255, 255, 0.5);
+    color: #333;
+}
+
+.login-box select:focus,
+.login-box input:focus {
+    border-color: #ffffff;
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.3);
+    background-color: #fff;
+}
+
+/* Buttons */
+
+.login-box button {
+    width: 100%;
+    background: linear-gradient(135deg, #5a4fff 0%, #8433ff 100%);
+    color: white;
+    border: none;
+    padding: 14px;
+    margin-top: 20px;
+    font-size: 16px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(132, 51, 255, 0.4);
+}
+
+.login-box button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(132, 51, 255, 0.5);
+}
+
+/* Switch Text */
+
+.switch-text {
+    text-align: center;
+    margin-top: 18px;
+    font-size: 13px;
+    color: #fff;
+}
+
+.switch-text span {
+    color: #ffeb3b;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.switch-text span:hover {
+    color: #fff200;
+    text-decoration: underline;
+}
+
+/* Messages */
+
+.message {
+    margin-top: 15px;
+    padding: 12px 15px;
+    border-radius: 8px;
+    text-align: center;
+    font-weight: 500;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.message.error {
+    background-color: #ffebee;
+    color: #c62828;
+}
+
+.message.success {
+    background-color: #e8f5e9;
+    color: #2e7d32;
+}
+
+.message.info {
+    background-color: #e3f2fd;
+    color: #1565c0;
+}
+
+
+/* -----------------------------------
+   Dashboard Layout
+----------------------------------- */
+
+.dashboard-container {
+    max-width: 800px;
+    margin: auto;
+}
+
+header {
+    background: rgba(255, 255, 255, 0.6);
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    backdrop-filter: blur(10px);
+}
+
+header h2 {
+    color: #fff;
+}
+
+.logout-btn {
+    background: #ff4d4d;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 8px;
+    color: white;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+
+/* Panels */
+
+.panel {
+    background: rgba(255, 255, 255, 0.5);
+    padding: 20px;
+    margin-top: 15px;
+    border-left: 5px solid;
+    border-radius: 10px;
+    backdrop-filter: blur(10px);
+}
+
+.panel h3 {
+    margin-bottom: 10px;
+    color: #fff;
+}
+
+.admin-title {
+    color: #00a2ff;
+}
+
+.teacher-title {
+    color: #28ff73;
+}
+
+.student-title {
+    color: #ffcc00;
+}
+
+/* Student List */
+
+.student-card {
+    background: rgba(255, 255, 255, 0.5);
+    padding: 12px;
+    margin: 6px 0;
+    border-radius: 8px;
+    border-left: 4px solid #007bff;
+}
+
+.approve-btn {
+    background: #28a745;
+    padding: 6px 12px;
+    border-radius: 6px;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+#fpStatus {
+    font-weight: bold;
+    color: #ffeb3b;
+}

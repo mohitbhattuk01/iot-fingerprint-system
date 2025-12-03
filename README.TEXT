@@ -1,0 +1,57 @@
+WEB DASHBOARD SETUP INSTRUCTIONS
+=================================
+
+FILES DESCRIPTION:
+-----------------
+1. index.html      - Login and Student Registration page
+2. dashboard.html  - Main dashboard for Admin, Teacher, Student
+3. firebase-config.js - Firebase connection configuration
+4. script.js       - All login and registration functionality
+5. style.css       - Complete website styling
+
+HOW TO TEST LOCALLY:
+-------------------
+1. Open index.html in web browser (Chrome/Firefox)
+2. Test Student Registration:
+   - Click "Register here"
+   - Fill the form and submit
+3. Test Login:
+   - Use demo credentials:
+     * Admin: admin@college.com / admin123
+     * Teacher: teacher@college.com / teacher123
+     * Student: Use any registered email
+
+DEMO CREDENTIALS:
+----------------
+Admin:
+- Email: admin@college.com
+- Password: admin123
+
+Teacher:
+- Email: teacher@college.com  
+- Password: teacher123
+
+Pre-registered Students:
+- ravi@student.com (Approved - can login)
+- priya@student.com (Pending approval)
+
+FEATURES:
+--------
+✅ Student Registration with approval system
+✅ Admin Dashboard - Approve/Reject students
+✅ Teacher Dashboard - View department students
+✅ Student Dashboard - View attendance
+✅ Responsive Design - Works on mobile/desktop
+
+NEXT STEPS:
+----------
+1. Setup Firebase project
+2. Replace firebase-config.js with real credentials
+3. Deploy to Firebase Hosting
+4. Connect ESP32 with real Firebase database
+
+TROUBLESHOOTING:
+---------------
+❌ Forms not submitting? Check browser console for errors
+❌ Login not working? Check if student is approved by admin
+❌ Page not loading? Ensure all files are in same folder

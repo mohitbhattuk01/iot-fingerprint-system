@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="hi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Biometric Attendance</title>
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Firebase -->
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+
+    <!-- SheetJS for Excel Export - use jsDelivr CDN (more reliable) -->
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+
+    <script>
+        const firebaseConfig = {
+            apiKey: "AIzaSyAjRoAgz_n5t1J4RyF02YIU7cmJhaZSu20",
+            authDomain: "iot-4aa3f.firebaseapp.com",
+            databaseURL: "https://iot-4aa3f-default-rtdb.asia-southeast1.firebasedatabase.app",
+            projectId: "iot-4aa3f",
+            storageBucket: "iot-4aa3f.firebasestorage.app",
+            messagingSenderId: "999352321213",
+            appId: "1:999352321213:web:fb0aacc9d957f0227be3d4",
+        };
+        firebase.initializeApp(firebaseConfig);
+    </script>
+
+</head>
+
+<body>
+
+    <div class="dashboard-container">
+
+        <!-- TOP HEADER -->
+        <header>
+            <h2 id="roleTitle">Dashboard</h2>
+            <button onclick="logout()" class="logout-btn">Logout</button>
+        </header>
+
+        <!-- ADMIN DASHBOARD -->
+        <div id="adminPanel" class="panel" style="display:none; border-color:#007bff;">
+            <h3 class="admin-title">📊 Admin Dashboard - Complete Data</h3>
+
+            <!-- Top controls: Export + Add Teacher + Refresh -->
+            <div style="display:flex; gap:10px; align-items:center; margin-bottom:16px;">
+                <button onclick="exportToExcel()" style="background: #28a745; color: white; border: none; padding: 10px 14px; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 14px;">📥 Download Excel Sheet</button>
+                <button onclick="exportStudentsList()" style="background: #17a2b8; color: white; border: none; padding: 10px 14px; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 14px;">📋 Download Students</button>
+                <button onclick="window.location.href='add_teacher.html'" style="background:#007bff;color:white;border:none;padding:8px 12px;border-radius:6px;cursor:pointer;">➕ Add Teacher</button>
+                <button onclick="loadTeachers()" style="background:#6c757d;color:white;border:none;padding:8px 12px;border-radius:6px;cursor:pointer;">🔄 Refresh Teachers</button>
+                <div style="margin-left:8px; display:flex; align-items:center; gap:8px;">
+                    <span id="pendingCountBadge" style="background:#ffc107; color:#212529; padding:6px 10px; border-radius:999px; font-weight:700; font-size:13px; display:none;">Pending: 0</span>
+                    <button id="approveAllBtn" onclick="approveAll()" style="background:#17a2b8;color:white;border:none;padding:8px 10px;border-radius:6px;cursor:pointer;display:none;">Approve All</button>
+                </div>
+            </div>
+
+            <!-- Tabs for switching views -->
+            <div style="margin-bottom: 15px; display: flex; gap: 10px; border-bottom: 2px solid #eee;">
+                <button onclick="switchAdminTab('overview')" id="tabOverview" style="padding: 10px 15px; background: #007bff; color: white; border: none; border-radius: 4px 4px 0 0; cursor: pointer; font-weight: bold;">📋 Overview</button>
+                <button onclick="switchAdminTab('attendance')" id="tabAttendance" style="padding: 10px 15px; background: #e0e0e0; color: #333; border: none; border-radius: 4px 4px 0 0; cursor: pointer;">📅 Attendance Records</button>
+            </div>
+
+            <!-- OVERVIEW TAB -->
+            <div id="overviewTab" style="display: block;">
+                <div style="display:flex; gap:10px; align-items:center; justify-content:space-between; margin-bottom:12px;">
+                    <h4 style="margin:0">Pending  Approvals</h4>
+                </div>
+
+                <div style="margin-bottom:16px; display:flex; gap:10px; align-items:center;">
+                    <input id="teacherSearch" placeholder="🔍 Search teachers by name or branch" style="flex:1; padding:8px; border-radius:8px; border:1px solid #ddd;">
+                    <button onclick="loadTeachers()" style="background:#6c757d;color:white;border:none;padding:8px 12px;border-radius:6px;cursor:pointer;">🔄</button>
+                </div>
+
+                <div id="teacherList" style="margin-bottom:16px;"></div>
+
+                <div id="pendingStudents"></div>
+                <hr style="margin:18px 0;">
+                <h4 style="margin-top:0;">All Students (Admin)</h4>
+                <div id="allStudentsAdminList" style="max-height:300px; overflow-y:auto;">
+                    <p style="color:#666; font-style:italic;">Loading students...</p>
+                </div>
+            </div>
+
+            <!-- ATTENDANCE TAB -->
+            <div id="attendanceTab" style="display: none;">
+                <h4>📅 Attendance Records</h4>
+                <div style="margin-bottom: 15px;">
+                    <select id="attendanceStudent" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 6px; font-size: 14px;">
+                        <option value="">Select Student to View Attendance</option>
+                    </select>
+                </div>
+                <div id="attendanceRecords" style="max-height: 600px; overflow-y: auto;"></div>
+            </div>
+        </div>
+
+        <!-- TEACHER DASHBOARD -->
+        <div id="teacherPanel" class="panel" style="display:none; border-color:#28a745;">
+            <h3 class="teacher-title">Teacher Dashboard</h3>
+            <h4>Approved Students</h4>
+            <div style="display:flex; gap:16px; align-items:flex-start;">
+                <div id="approvedStudents" style="flex:1; min-width:320px;"></div>
+                <div id="teacherStudentDetails" style="flex:1; background:#fff; border:1px solid #eee; padding:12px; border-radius:8px; max-height:520px; overflow:auto;">
+                    <p style="color:#666; font-style:italic;">Select a student to view details</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- STUDENT DASHBOARD -->
+        <div id="studentPanel" class="panel" style="display:none; border-color:#ff9800;">
+            <h3 class="student-title">Student Dashboard</h3>
+            <p id="studentInfo"></p>
+            <p><strong>Fingerprint Status:</strong> <span id="fpStatus">Not Registered</span></p>
+            <div style="margin-top:12px;">
+                <button id="markAttendanceBtn" style="background:#28a745;color:white;border:none;padding:10px 14px;border-radius:6px;cursor:pointer;display:none;">✓ Mark Attendance</button>
+                <button id="scanFingerprintBtn" style="background:#2196F3;color:white;border:none;padding:10px 14px;border-radius:6px;cursor:pointer;display:none;margin-left:8px;">🔍 Scan Fingerprint</button>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

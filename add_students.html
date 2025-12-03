@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Students - Admin Panel</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .section {
+            margin-bottom: 40px;
+        }
+
+        .section h2 {
+            color: #333;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #667eea;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #333;
+            font-weight: 600;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+            font-family: inherit;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 5px rgba(102, 126, 234, 0.3);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+        }
+
+        .btn-secondary:hover {
+            box-shadow: 0 5px 15px rgba(108, 117, 125, 0.4);
+        }
+
+        .btn-danger {
+            background: #dc3545;
+        }
+
+        .btn-danger:hover {
+            box-shadow: 0 5px 15px rgba(220, 53, 69, 0.4);
+        }
+
+        .btn-success {
+            background: #28a745;
+        }
+
+        .btn-success:hover {
+            box-shadow: 0 5px 15px rgba(40, 167, 69, 0.4);
+        }
+
+        .message {
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .message.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            display: block;
+        }
+
+        .message.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+            display: block;
+        }
+
+        .message.info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+            display: block;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            margin-top: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        thead {
+            background: #f8f9fa;
+        }
+
+        th {
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+            color: #333;
+            border-bottom: 2px solid #ddd;
+        }
+
+        td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        tr:hover {
+            background: #f9f9f9;
+        }
+
+        .status-badge {
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .status-approved {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 5px;
+        }
+
+        .action-buttons button {
+            padding: 6px 12px;
+            font-size: 12px;
+        }
+
+        .fingerprint-icon {
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .stat-card h3 {
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+
+        .stat-card p {
+            font-size: 12px;
+            opacity: 0.9;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .modal-header {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .modal-footer {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            table {
+                font-size: 12px;
+            }
+
+            th, td {
+                padding: 8px;
+            }
+        }
+    </style>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+
+    <script>
+        const firebaseConfig = {
+            apiKey: "AIzaSyAjRoAgz_n5t1J4RyF02YIU7cmJhaZSu20",
+            authDomain: "iot-4aa3f.firebaseapp.com",
+            databaseURL: "https://iot-4aa3f-default-rtdb.asia-southeast1.firebasedatabase.app",
+            projectId: "iot-4aa3f",
+            storageBucket: "iot-4aa3f.firebasestorage.app",
+            messagingSenderId: "999352321213",
+            appId: "1:999352321213:web:fb0aacc9d957f0227be3d4",
+            measurementId: "G-LWG43Q330F"
+        };
+
+        firebase.initializeApp(firebaseConfig);
+    </script>
+</head>
+<body>
+
+    <div class="container">
+        <div class="header">
+            <h1>👨‍🎓 Student Management Panel</h1>
+            <p>Add, Approve, and Manage Students with Fingerprints</p>
+        </div>
+
+        <div class="content">
+            <!-- Message Display -->
+            <div id="message" class="message"></div>
+
+            <!-- Statistics -->
+            <div class="stats">
+                <div class="stat-card">
+                    <h3 id="totalStudents">0</h3>
+                    <p>Total Students</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="approvedCount">0</h3>
+                    <p>Approved</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="pendingCount">0</h3>
+                    <p>Pending Approval</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="fingerprintCount">0</h3>
+                    <p>With Fingerprints</p>
+                </div>
+            </div>
+
+            <!-- Add Student Form -->
+            <div class="section">
+                <h2>➕ Add New Student</h2>
+
+                <div class="form-group">
+                    <label>Full Name *</label>
+                    <input type="text" id="addName" placeholder="Student Full Name">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Email *</label>
+                        <input type="email" id="addEmail" placeholder="student@college.com">
+                    </div>
+                    <div class="form-group">
+                        <label>Password *</label>
+                        <input type="password" id="addPassword" placeholder="Set Password">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Roll Number *</label>
+                        <input type="text" id="addRoll" placeholder="2345">
+                    </div>
+                    <div class="form-group">
+                        <label>Department *</label>
+                        <select id="addDepartment">
+                            <option value="">Select Department</option>
+                            <option value="cse">Computer Science</option>
+                            <option value="ece">Electronics</option>
+                            <option value="me">Mechanical</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Year *</label>
+                        <select id="addYear">
+                            <option value="">Select Year</option>
+                            <option value="1">1st Year</option>
+                            <option value="2">2nd Year</option>
+                            <option value="3">3rd Year</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Approve Student?</label>
+                        <select id="addApproval">
+                            <option value="false">Pending</option>
+                            <option value="true">Approved</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button class="btn-success" onclick="addStudent()">✅ Add Student</button>
+                    <button class="btn-secondary" onclick="clearForm()">🔄 Clear</button>
+                </div>
+            </div>
+
+            <!-- Bulk Add Section -->
+            <div class="section">
+                <h2>📋 Bulk Add Students</h2>
+                <p style="margin-bottom: 15px; color: #666; font-size: 14px;">
+                    Paste comma-separated student data (Name, Email, Roll, Dept, Year)
+                </p>
+                <textarea id="bulkData" rows="5" placeholder="Pankaj,pankaj@college.com,2345,cse,3&#10;Lokendra,lokendra@college.com,2346,cse,3&#10;Mohit,mohit@college.com,2347,ece,2" style="font-family: monospace; font-size: 12px;"></textarea>
+                <div class="button-group" style="margin-top: 15px;">
+                    <button class="btn-success" onclick="bulkAddStudents()">📥 Bulk Add</button>
+                </div>
+            </div>
+
+            <!-- Students List -->
+            <div class="section">
+                <h2>📚 Student List</h2>
+                <div class="table-container">
+                    <table id="studentsTable">
+                        <thead>
+                            <tr>
+                                <th>Roll</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Department</th>
+                                <th>Year</th>
+                                <th>Fingerprint</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tableBody">
+                            <tr><td colspan="8" style="text-align: center; color: #999;">Loading students...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Fingerprint Simulator Modal -->
+    <div id="fingerprintModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">📱 Simulate Fingerprint Scan</div>
+            <p style="margin-bottom: 20px; color: #666;">Simulating 3-second fingerprint scan...</p>
+            <div id="scanProgress" style="width: 100%; height: 20px; background: #eee; border-radius: 10px; overflow: hidden; margin-bottom: 20px;">
+                <div style="width: 0%; height: 100%; background: linear-gradient(90deg, #667eea, #764ba2); transition: width 3s linear;" id="progressBar"></div>
+            </div>
+            <p style="text-align: center; color: #667eea; font-weight: 600;" id="scanStatus">Scanning...</p>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="closeFingerprintModal()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Global Variables
+        let currentScanningRoll = null;
+        let studentsList = [];
+
+        // Show Message
+        function showMessage(msg, type = "info") {
+            const msgBox = document.getElementById("message");
+            msgBox.innerHTML = msg;
+            msgBox.className = `message ${type}`;
+            setTimeout(() => {
+                msgBox.className = "message";
+            }, 5000);
+        }
+
+        // Load Students
+        function loadStudents() {
+            firebase.database().ref("students").once("value", (snapshot) => {
+                studentsList = [];
+                let totalFingerpints = 0;
+                let approved = 0;
+                let pending = 0;
+
+                const tbody = document.getElementById("tableBody");
+                tbody.innerHTML = "";
+
+                if (snapshot.exists()) {
+                    snapshot.forEach((child) => {
+                        const student = child.val();
+                        const roll = child.key;
+                        studentsList.push({roll, ...student});
+
+                        // Count statistics
+                        if (student.fingerprint) totalFingerpints++;
+                        if (student.approved) approved++;
+                        else pending++;
+
+                        // Create table row
+                        const row = document.createElement("tr");
+                        row.innerHTML = `
+                            <td><strong>${roll}</strong></td>
+                            <td>${student.name}</td>
+                            <td>${student.email}</td>
+                            <td>${student.department}</td>
+                            <td>${student.year}</td>
+                            <td style="text-align: center;">
+                                ${student.fingerprint ? '✅ Yes' : '❌ No'}
+                            </td>
+                            <td>
+                                <span class="status-badge ${student.approved ? 'status-approved' : 'status-pending'}">
+                                    ${student.approved ? '✓ Approved' : '⏳ Pending'}
+                                </span>
+                            </td>
+                            <td>
+                                <div class="action-buttons">
+                                    ${!student.fingerprint ? `<button class="btn-secondary" onclick="simulateFingerprint('${roll}')">🔒 Add FP</button>` : ''}
+                                    ${!student.approved ? `<button class="btn-success" onclick="approveStudent('${roll}')">✓ Approve</button>` : ''}
+                                    <button class="btn-danger" onclick="deleteStudent('${roll}')">🗑️ Delete</button>
+                                </div>
+                            </td>
+                        `;
+                        tbody.appendChild(row);
+                    });
+                } else {
+                    tbody.innerHTML = '<tr><td colspan="8" style="text-align: center; color: #999;">No students found</td></tr>';
+                }
+
+                // Update statistics
+                document.getElementById("totalStudents").textContent = studentsList.length;
+                document.getElementById("approvedCount").textContent = approved;
+                document.getElementById("pendingCount").textContent = pending;
+                document.getElementById("fingerprintCount").textContent = totalFingerpints;
+            });
+        }
+
+        // Add Single Student
+        function addStudent() {
+            const name = document.getElementById("addName").value;
+            const email = document.getElementById("addEmail").value;
+            const password = document.getElementById("addPassword").value;
+            const roll = document.getElementById("addRoll").value;
+            const dept = document.getElementById("addDepartment").value;
+            const year = document.getElementById("addYear").value;
+            const approved = document.getElementById("addApproval").value === "true";
+
+            if (!name || !email || !password || !roll || !dept || !year) {
+                showMessage("❌ सभी फील्ड भरें / Fill all fields", "error");
+                return;
+            }
+
+            showMessage("📝 Adding student...", "info");
+
+            firebase.auth().createUserWithEmailAndPassword(email, password)
+                .then(() => {
+                    firebase.database().ref("students/" + roll).set({
+                        name: name,
+                        email: email,
+                        roll: roll,
+                        department: dept,
+                        year: year,
+                        approved: approved,
+                        fingerprint: false,
+                        createdAt: new Date().toISOString()
+                    })
+                    .then(() => {
+                        showMessage("✅ Student added successfully! / स्टूडेंट जोड़ा गया!", "success");
+                        clearForm();
+                        loadStudents();
+                    })
+                    .catch((err) => {
+                        showMessage("❌ Database error: " + err.message, "error");
+                    });
+                })
+                .catch((err) => {
+                    showMessage("❌ Error: " + err.message, "error");
+                });
+        }
+
+        // Bulk Add Students
+        function bulkAddStudents() {
+            const data = document.getElementById("bulkData").value;
+            if (!data.trim()) {
+                showMessage("❌ Please enter student data", "error");
+                return;
+            }
+
+            const lines = data.trim().split('\n');
+            let added = 0;
+            let failed = 0;
+
+            showMessage(`📥 Adding ${lines.length} students...`, "info");
+
+            lines.forEach((line, index) => {
+                const parts = line.split(',').map(p => p.trim());
+                if (parts.length < 5) {
+                    failed++;
+                    return;
+                }
+
+                const [name, email, roll, dept, year] = parts;
+                const password = roll + "123";  // Auto-generate password
+
+                firebase.auth().createUserWithEmailAndPassword(email, password)
+                    .then(() => {
+                        firebase.database().ref("students/" + roll).set({
+                            name: name,
+                            email: email,
+                            roll: roll,
+                            department: dept,
+                            year: year,
+                            approved: false,
+                            fingerprint: false,
+                            createdAt: new Date().toISOString()
+                        })
+                        .then(() => {
+                            added++;
+                            if (added + failed === lines.length) {
+                                showMessage(`✅ Added ${added} students! (${failed} failed)`, "success");
+                                document.getElementById("bulkData").value = "";
+                                loadStudents();
+                            }
+                        })
+                        .catch(() => failed++);
+                    })
+                    .catch(() => failed++);
+            });
+        }
+
+        // Simulate Fingerprint
+        function simulateFingerprint(roll) {
+            currentScanningRoll = roll;
+            document.getElementById("fingerprintModal").classList.add("active");
+            document.getElementById("progressBar").style.width = "0%";
+            document.getElementById("scanStatus").textContent = "Scanning...";
+
+            setTimeout(() => {
+                document.getElementById("progressBar").style.width = "100%";
+                document.getElementById("scanStatus").textContent = "✅ Fingerprint captured!";
+
+                setTimeout(() => {
+                    const fingerprint = generateFingerprintHash();
+                    firebase.database().ref("students/" + roll).update({
+                        fingerprint: fingerprint,
+                        fingerprintEnrolledAt: new Date().toISOString()
+                    })
+                    .then(() => {
+                        showMessage("✅ Fingerprint added! / फिंगरप्रिंट जोड़ा गया!", "success");
+                        closeFingerprintModal();
+                        loadStudents();
+                    })
+                    .catch((err) => {
+                        showMessage("❌ Error: " + err.message, "error");
+                    });
+                }, 500);
+            }, 3000);
+        }
+
+        function closeFingerprintModal() {
+            document.getElementById("fingerprintModal").classList.remove("active");
+            currentScanningRoll = null;
+        }
+
+        // Generate Fingerprint Hash
+        function generateFingerprintHash() {
+            const chars = "abcdef0123456789";
+            let hash = "";
+            for (let i = 0; i < 40; i++) {
+                hash += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            return hash;
+        }
+
+        // Approve Student
+        function approveStudent(roll) {
+            firebase.database().ref("students/" + roll).update({
+                approved: true
+            })
+            .then(() => {
+                showMessage("✅ Student approved! / स्टूडेंट स्वीकृत!", "success");
+                loadStudents();
+            })
+            .catch((err) => {
+                showMessage("❌ Error: " + err.message, "error");
+            });
+        }
+
+        // Delete Student
+        function deleteStudent(roll) {
+            if (confirm("Are you sure? ")) {
+                firebase.database().ref("students/" + roll).remove()
+                    .then(() => {
+                        showMessage("✅ Student deleted! / स्टूडेंट हटाया गया!", "success");
+                        loadStudents();
+                    })
+                    .catch((err) => {
+                        showMessage("❌ Error: " + err.message, "error");
+                    });
+            }
+        }
+
+        // Clear Form
+        function clearForm() {
+            document.getElementById("addName").value = "";
+            document.getElementById("addEmail").value = "";
+            document.getElementById("addPassword").value = "";
+            document.getElementById("addRoll").value = "";
+            document.getElementById("addDepartment").value = "";
+            document.getElementById("addYear").value = "";
+            document.getElementById("addApproval").value = "false";
+        }
+
+        // Load students on page load
+        document.addEventListener("DOMContentLoaded", loadStudents);
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="hi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biometric Attendance System</title>
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+
+    <!-- SheetJS (in case export functions are called from index) - use jsDelivr CDN -->
+    <!-- <script src="://cdn.jsdelivr.net/npm/xhttpslsx@0.18.5/dist/xlsx.full.min.js"></script> -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+ 
+    <script>
+        // 🔥 Your Firebase Configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyAjRoAgz_n5t1J4RyF02YIU7cmJhaZSu20",
+            authDomain: "iot-4aa3f.firebaseapp.com",
+            databaseURL: "https://iot-4aa3f-default-rtdb.asia-southeast1.firebasedatabase.app",
+            projectId: "iot-4aa3f",
+            storageBucket: "iot-4aa3f.firebasestorage.app",
+            messagingSenderId: "999352321213",
+            appId: "1:999352321213:web:fb0aacc9d957f0227be3d4",
+            measurementId: "G-LWG43Q330F"
+        };
+
+        firebase.initializeApp(firebaseConfig);
+    </script>
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="login-box">
+            <h2>📊 Biometric Attendance</h2>
+
+            <!-- Login Form -->
+            <div id="loginForm">
+                <h3>Login</h3>
+                <select id="loginRole">
+                    <option value="student">Student</option>
+                    <option value="teacher">Teacher</option>
+                    <option value="admin">Admin</option>
+                </select>
+
+                <input type="email" id="loginEmail" placeholder="Email Address">
+                <input type="password" id="loginPassword" placeholder="Password">
+
+                <button onclick="loginUser()">Login</button>
+
+                <p class="switch-text">
+                    New Student? <span onclick="showRegister()">Register here</span>
+                </p>
+            </div>
+
+            <!-- Registration Form -->
+            <div id="registerForm" style="display:none;">
+                <h3>Student Registration</h3>
+
+                <input type="text" id="regName" placeholder="Full Name">
+                <input type="email" id="regEmail" placeholder="Email Address">
+                <input type="password" id="regPassword" placeholder="Password">
+                <input type="text" id="regRoll" placeholder="Roll Number">
+
+                <select id="regDepartment">
+                    <option value="">Select Department</option>
+                    <option value="cse">Computer Science</option>
+                    <option value="ece">Electronics</option>
+                    <option value="me">Mechanical</option>
+                </select>
+
+                <select id="regYear">
+                    <option value="">Select Year</option>
+                    <option value="1">1st Year</option>
+                    <option value="2">2nd Year</option>
+                    <option value="3">3rd Year</option>
+                </select>
+
+                <label style="margin-top: 15px; display: block; font-weight: bold;">👆 Fingerprint Registration</label>
+                <p style="font-size: 12px; color: #666;">Place your finger on the scanner below and hold for 3 seconds</p>
+
+
+                <div id="fingerprintCaptureArea" style="border: 2px dashed #ccc; padding: 20px; text-align: center; border-radius: 8px; margin: 10px 0; background: #f9f9f9;">
+                    <button type="button" onclick="startFingerprintCapture()" id="startFingerprintBtn" style="background: #4CAF50; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; font-weight: bold;">
+                        📱 Scan Fingerprint
+                    </button>
+                    <p id="fingerprintStatus" style="margin-top: 10px; font-size: 12px; color: #666;"></p>
+                    <canvas id="fingerprintCanvas" width="200" height="200" style="display: none; border: 1px solid #ccc; margin-top: 10px;"></canvas>
+                </div>
+
+                <button onclick="registerStudent()">Register</button>
+
+                <p class="switch-text">
+                    Already registered? <span onclick="showLogin()">Login</span>
+                </p>
+            </div>
+
+            <div id="message" class="message"></div>
+
+        </div>
+    </div>
+    <script>
+        function startFingerprintScan() {
+            const db = firebase.firestore();
+            db.collection("fingerprint").doc("scanStatus").set({
+                    scanRequest: true
+                })
+                .then(() => {
+                    alert("Fingerprint Scan Started! Place your finger on the sensor...");
+                })
+                .catch((error) => {
+                    console.error("Error:", error);
+                });
+        }
+    </script>
+
+
+    <script src="script.js"></script>
+</body>
+
+</html>

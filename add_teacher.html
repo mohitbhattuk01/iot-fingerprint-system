@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Add Teacher - Biometric Attendance</title>
+    <link rel="stylesheet" href="style.css" />
+
+    <!-- Firebase (compat) - same as other pages -->
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+
+    <script src="firebase-config.js"></script>
+</head>
+
+<body>
+    <div class="container" style="max-width:700px; margin:40px auto;">
+        <div style="display:flex; align-items:center; gap:12px; margin-bottom:12px;">
+            <button onclick="history.back()" style="background:#f1f1f1; border:1px solid #ddd; padding:8px 10px; border-radius:6px; cursor:pointer;">◀ Back</button>
+            <h2 style="margin:0">➕ Add Teacher</h2>
+        </div>
+
+        <div id="message" class="message" style="margin-bottom:12px;"></div>
+
+        <div id="addTeacherForm" style="background:#fff; padding:18px; border-radius:8px; box-shadow:0 1px 4px rgba(0,0,0,0.06);">
+            <label style="display:block; margin-bottom:6px; font-weight:600;">Name</label>
+            <input id="teacherName" type="text" placeholder="Full name" style="width:100%; padding:10px; margin-bottom:12px; border-radius:6px; border:1px solid #ddd;" />
+
+            <label style="display:block; margin-bottom:6px; font-weight:600;">Email (optional)</label>
+            <input id="teacherEmail" type="email" placeholder="teacher@example.com" style="width:100%; padding:10px; margin-bottom:12px; border-radius:6px; border:1px solid #ddd;" />
+
+            <label style="display:block; margin-bottom:6px; font-weight:600;">Branch / Department</label>
+            <input id="teacherBranch" type="text" placeholder="e.g. CSE" style="width:100%; padding:10px; margin-bottom:18px; border-radius:6px; border:1px solid #ddd;" />
+
+            <div style="display:flex; gap:10px;">
+                <button id="saveTeacherBtn" onclick="addTeacher()" style="background:#007bff; color:white; border:none; padding:10px 14px; border-radius:6px; cursor:pointer;">Save Teacher</button>
+                <button onclick="window.location.href='dashboard.html?role=admin'" style="background:#6c757d; color:white; border:none; padding:10px 14px; border-radius:6px; cursor:pointer;">Cancel</button>
+            </div>
+        </div>
+
+        <div id="teacherCreated" style="display:none; margin-top:14px; background:#e9f7ef; padding:12px; border-radius:8px; border:1px solid #d4f1dd;">
+            <h4 style="margin:0 0 8px 0;">Teacher added</h4>
+            <div id="teacherCreatedDetails" style="font-size:14px; color:#084c41;"></div>
+            <div style="margin-top:8px;">
+                <button onclick="window.location.href='dashboard.html?role=admin'" style="background:#007bff; color:white; border:none; padding:8px 12px; border-radius:6px; cursor:pointer;">Go to Dashboard</button>
+            </div>
+        </div>
+
+        <p style="margin-top:14px; color:#666;">Note: Teachers are stored in the Firebase Realtime Database under <code>teachers/</code>.</p>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
